@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli - Stravena Travel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Inline styles for admin layout to keep it self-contained or I can move to style.css */
+        /* Moving specific admin styles to style.css is better practice, but for separation I'll add a class to body */
+    </style>
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="src/logo/logo.png" alt="Stravena Admin" class="logo-img">
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="admin.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="admin-tours.html"><i class="fa-solid fa-umbrella-beach"></i> Turlar</a></li>
+                <li><a href="admin-hotels.html"><i class="fa-solid fa-hotel"></i> Oteller</a></li>
+                <li><a href="admin-users.html"><i class="fa-solid fa-users"></i> Kullanıcılar</a></li>
+                <li><a href="#"><i class="fa-solid fa-calendar-check"></i> Rezervasyonlar</a></li>
+                <li><a href="#"><i class="fa-solid fa-chart-line"></i> Raporlar</a></li>
+                <li><a href="#"><i class="fa-solid fa-gear"></i> Ayarlar</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="admin-header">
+                <h2>Genel Bakış</h2>
+                <div class="user-profile">
+                    <span>Admin</span>
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3>Toplam Kullanıcı</h3>
+                        <p>1,245</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e0f2fe; color: #0284c7;"><i
+                            class="fa-solid fa-ticket"></i></div>
+                    <div class="stat-info">
+                        <h3>Aktif Rezervasyon</h3>
+                        <p>384</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #dcfce7; color: #16a34a;"><i
+                            class="fa-solid fa-sack-dollar"></i></div>
+                    <div class="stat-info">
+                        <h3>Toplam Gelir</h3>
+                        <p>₺125,400</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fee2e2; color: #dc2626;"><i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Yeni Bildirim</h3>
+                        <p>12</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Bookings Table -->
+            <div class="recent-bookings">
+                <h3>Son Rezervasyonlar</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Müşteri</th>
+                                <th>Hizmet</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                                <th>Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#TRV-001</td>
+                                <td>Ahmet Yılmaz</td>
+                                <td>Roma Turu (4 Gece)</td>
+                                <td>12 Haz 2026</td>
+                                <td><span class="status confirmed">Onaylandı</span></td>
+                                <td>€847</td>
+                            </tr>
+                            <tr>
+                                <td>#TRV-002</td>
+                                <td>Ayşe Demir</td>
+                                <td>Antalya Resort</td>
+                                <td>15 Haz 2026</td>
+                                <td><span class="status pending">Bekliyor</span></td>
+                                <td>₺15,500</td>
+                            </tr>
+                            <tr>
+                                <td>#TRV-003</td>
+                                <td>Mehmet Kaya</td>
+                                <td>Kapadokya Turu</td>
+                                <td>20 Haz 2026</td>
+                                <td><span class="status confirmed">Onaylandı</span></td>
+                                <td>₺5,500</td>
+                            </tr>
+                            <tr>
+                                <td>#TRV-004</td>
+                                <td>Zeynep Çelik</td>
+                                <td>VIP Transfer</td>
+                                <td>22 Haz 2026</td>
+                                <td><span class="status cancelled">İptal</span></td>
+                                <td>₺850</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Re-use the existing script or create a specialized one if needed. 
+         Ideally, admin panel might behave differently, but let's see. 
+         We might NOT want the plane follower here, or maybe we do? 
+         User asked for admin panel, usually these are cleaner. 
+         I will NOT include script.js by default unless requested for the mouse effect. -->
+</body>
+
+</html>

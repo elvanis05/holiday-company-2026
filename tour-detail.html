@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tur Detayı - Stravena Travel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Premium Tour Detail Styles */
+        body {
+            background-color: #f8fafc;
+        }
+
+        .tour-hero {
+            height: 70vh;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* Parallax */
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 4rem;
+        }
+
+        .tour-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.9) 100%);
+        }
+
+        .tour-hero a.back-btn {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 500;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .tour-hero a.back-btn:hover {
+            background: white;
+            color: var(--text-dark);
+        }
+
+        .tour-hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .tour-hero h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .tour-meta-hero {
+            display: flex;
+            gap: 2rem;
+            color: white;
+            font-size: 1.2rem;
+            align-items: center;
+        }
+
+        .tour-meta-hero span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .tour-meta-hero i {
+            color: var(--accent-color);
+        }
+
+        .content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            transform: translateY(-50px);
+            position: relative;
+            z-index: 5;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+        }
+
+        /* Description Styling */
+        .desc-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 3rem;
+        }
+
+        .desc-text {
+            font-size: 1.15rem;
+            color: #475569;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: var(--primary-color);
+            border-radius: 5px;
+            display: block;
+        }
+
+        /* Video Section - Cinema Style */
+        .video-wrapper {
+            margin-bottom: 3rem;
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Gallery Section - Masonry/Grid */
+        .gallery-wrapper {
+            margin-bottom: 3rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            height: 200px;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '\f00e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: white;
+            font-size: 2rem;
+            transition: transform 0.3s;
+            pointer-events: none;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-item:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Booking Card */
+        .booking-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #e2e8f0;
+            position: sticky;
+            top: 100px;
+        }
+
+        .price-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .price-large {
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            line-height: 1;
+            margin: 10px 0 20px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            color: #334155;
+        }
+
+        .feature-icon {
+            width: 30px;
+            height: 30px;
+            background: #e0f2fe;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 5px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 991px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-wrapper {
+                transform: none;
+                padding-top: 2rem;
+            }
+
+            .tour-hero {
+                height: 50vh;
+            }
+
+            .tour-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="this.style.display='none'">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Full Screen">
+    </div>
+
+    <!-- Mouse Follower Plane -->
+    <div id="plane-follower" class="plane-follower">
+        <i class="fa-solid fa-plane"></i>
+    </div>
+
+    <!-- Main Container -->
+    <div id="tour-detail-container">
+        <!-- Content Injected via JS -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo">Stravena<span class="highlight">Travel</span></a>
+                    <p>Modern seyahat deneyiminin adresi.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stravena Travel.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const tourId = parseInt(urlParams.get('id')); // or regular parsing
+
+            // Fallback for demo if no ID or empty storage
+            // In a real app we'd redirect or show error properly.
+            let tours = JSON.parse(localStorage.getItem('stravena_tours')) || [];
+            let tour = tours.find(t => t.id === tourId);
+
+            // Fallback to first tour if testing easily without params (optional dev convenience)
+            if (!tour && tours.length > 0 && !tourId) {
+                // tour = tours[0]; // Uncomment for dev testing without navigating from index
+            }
+
+            if (!tour) {
+                document.getElementById('tour-detail-container').innerHTML = `
+                    <div class="container section" style="text-align:center; padding-top:10rem;">
+                        <h2>Geçersiz Tur veya Tur Bulunamadı.</h2>
+                        <a href="index.html" class="btn btn-primary" style="margin-top:20px;">Ana Sayfaya Dön</a>
+                    </div>`;
+                return;
+            }
+
+            // Generate Gallery HTML
+            let galleryHtml = '';
+            if (tour.gallery && tour.gallery.length > 0) {
+                tour.gallery.forEach(img => {
+                    galleryHtml += `
+                        <div class="gallery-item" onclick="openLightbox('${img}')">
+                            <img src="${img}" alt="Galeri">
+                        </div>`;
+                });
+            } else {
+                // Placeholder gallery if empty for design demo
+                galleryHtml = '<p style="color:#94a3b8; font-style:italic;">Bu tur için henüz galeri resmi eklenmemiş.</p>';
+            }
+
+            // Render HTML
+            const container = document.getElementById('tour-detail-container');
+            container.innerHTML = `
+                <div class="tour-hero" style="background-image: url('${tour.image}')">
+                    <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Geri Dön</a>
+                    <div class="container tour-hero-content">
+                        <span class="tag" style="background:white; color:var(--text-dark); padding:8px 20px; border-radius:30px; font-weight:700;">${tour.location}</span>
+                        <h1>${tour.title}</h1>
+                        <div class="tour-meta-hero">
+                            <span><i class="fa-regular fa-clock"></i> ${tour.duration}</span>
+                            <span><i class="fa-solid fa-star"></i> ${tour.rating}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-wrapper">
+                    <div class="detail-grid">
+                        <div class="left-col">
+                            
+                            <!-- Description Section -->
+                            <div class="desc-card">
+                                <h2 class="section-title"><i class="fa-solid fa-align-left"></i> Tur Hakkında</h2>
+                                <p class="desc-text">${tour.longDesc || tour.desc}</p>
+                            </div>
+                            
+                            <!-- Video Section -->
+                            ${tour.videoUrl ? `
+                            <div class="video-wrapper">
+                                <h3 style="color:white; margin-bottom:1rem; display:flex; align-items:center; gap:10px;"><i class="fa-solid fa-play-circle"></i> Tanıtım Videosu</h3>
+                                <div class="video-container">
+                                    <iframe src="${tour.videoUrl}" frameborder="0" allowfullscreen></iframe>
+                                </div>
+                            </div>` : ''}
+
+                            <!-- Gallery Section -->
+                            <div class="gallery-wrapper">
+                                <h2 class="section-title"><i class="fa-solid fa-images"></i> Tur Galerisi</h2>
+                                <div class="gallery-grid">
+                                    ${galleryHtml}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="right-col">
+                            <div class="booking-card">
+                                <span class="price-label">Kişi Başı Fiyat</span>
+                                <div class="price-large">${tour.price}</div>
+                                
+                                <ul class="feature-list">
+                                    ${tour.features && tour.features.length > 0 ?
+                    tour.features.map(f => `<li><div class="feature-icon"><i class="fa-solid fa-check"></i></div> ${f}</li>`).join('')
+                    :
+                    `<li><div class="feature-icon"><i class="fa-solid fa-check"></i></div> Ücretsiz İptal</li>
+                                         <li><div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div> Profesyonel Rehber</li>`
+                }
+                                    ${tour.date ? `<li><div class="feature-icon"><i class="fa-regular fa-calendar-check"></i></div> Başlangıç: ${new Date(tour.date).toLocaleDateString('tr-TR')}</li>` : ''}
+                                </ul>
+
+                                <hr style="margin: 2rem 0; border:0; border-top:1px dashed #cbd5e1;">
+                                
+                                <button class="btn btn-primary" style="width:100%; text-align:center; padding:1rem; font-size:1.1rem; box-shadow: 0 10px 25px rgba(0, 105, 148, 0.4);">
+                                    Rezervasyon Yap <i class="fa-solid fa-arrow-right" style="margin-left:10px"></i>
+                                </button>
+                                <p style="text-align:center; font-size:0.85rem; color:#94a3b8; margin-top:1rem;">${tour.footerText || 'Kredi kartına 6 taksit imkanı'}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             `;
+        });
+
+        // Lightbox Logic
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.style.display = 'flex';
+        }
+    </script>
+</body>
+
+</html>

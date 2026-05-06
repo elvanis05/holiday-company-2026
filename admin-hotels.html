@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otel Yönetimi - Stravena Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .hotel-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hotel-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .hotel-body {
+            padding: 1.5rem;
+        }
+
+        .hotel-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .hotel-location {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hotel-stars {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+
+        .hotel-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 1rem;
+        }
+
+        /* Otel-Add Button Premium Style */
+        .otel-add {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
+        }
+
+        .otel-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6);
+            background: linear-gradient(135deg, #0284c7, #1d4ed8);
+        }
+
+        .otel-add i {
+            font-size: 1.1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 500px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="src/logo/logo.png" alt="Stravena Admin" class="logo-img">
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="admin.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="admin-tours.html"><i class="fa-solid fa-umbrella-beach"></i> Turlar</a></li>
+                <li><a href="admin-hotels.html" class="active"><i class="fa-solid fa-hotel"></i> Oteller</a></li>
+                <li><a href="admin-users.html"><i class="fa-solid fa-users"></i> Kullanıcılar</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="admin-header">
+                <h2>Otel Yönetimi</h2>
+                <button class="otel-add" onclick="openAddModal()">
+                    <i class="fa-solid fa-plus-circle"></i> Yeni Otel Ekle
+                </button>
+            </header>
+
+            <div class="hotel-grid" id="hotelGrid">
+                <!-- Hotels Rendered Here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Hotel Modal -->
+    <div id="hotelModal" class="modal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h3 id="modalTitle">Yeni Otel Ekle</h3>
+                <span style="font-size:1.5rem; cursor:pointer;" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="hotelForm">
+                <input type="hidden" id="hotelId">
+                <div class="form-group">
+                    <label>Otel Adı</label>
+                    <input type="text" id="hotelName" required>
+                </div>
+                <div class="form-group">
+                    <label>Lokasyon</label>
+                    <input type="text" id="hotelLocation" required>
+                </div>
+                <div class="form-group">
+                    <label>Yıldız (1-5)</label>
+                    <select id="hotelStars" class="form-control"
+                        style="width:100%; padding:10px; border:1px solid #e2e8f0; border-radius:8px;">
+                        <option value="5">5 Yıldız</option>
+                        <option value="4">4 Yıldız</option>
+                        <option value="3">3 Yıldız</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Gecelik Fiyat</label>
+                    <input type="text" id="hotelPrice" required placeholder="Örn: ₺3,500">
+                </div>
+                <div class="form-group">
+                    <label>Resim URL</label>
+                    <input type="url" id="hotelImage" required>
+                </div>
+                <div class="form-group">
+                    <label>Web Sitesi URL</label>
+                    <input type="url" id="hotelWebsite" required placeholder="https://www.otel.com">
+                </div>
+                <button type="submit" class="admin-btn" style="width:100%;">Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-hotels.js"></script>
+</body>
+
+</html>

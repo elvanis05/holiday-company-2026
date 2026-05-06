@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tur Yönetimi - Stravena Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .date-tag {
+            background: #e0f2fe;
+            color: #006994;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .date-tag i {
+            cursor: pointer;
+            color: #ef4444;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .admin-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .admin-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .tour-table img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .action-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background: #dc2626;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="src/logo/logo.png" alt="Stravena Admin" class="logo-img">
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="admin.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="admin-tours.html" class="active"><i class="fa-solid fa-umbrella-beach"></i> Turlar</a></li>
+                <li><a href="admin-hotels.html"><i class="fa-solid fa-hotel"></i> Oteller</a></li>
+                <li><a href="admin-users.html"><i class="fa-solid fa-users"></i> Kullanıcılar</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="admin-header">
+                <h2>Tur Yönetimi</h2>
+                <div class="user-profile">
+                    <span>Admin</span>
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                </div>
+            </header>
+
+            <div class="grid-3" style="grid-template-columns: 1fr 2fr; gap: 2rem;">
+                <!-- Add/Edit Tour Form -->
+                <div class="card" style="padding: 1.5rem; height: fit-content;">
+                    <h3 id="formTitle">Yeni Tur Ekle</h3>
+                    <form id="addTourForm">
+                        <input type="hidden" id="tourId"> <!-- Hidden ID for Editing -->
+                        <div class="form-group">
+                            <label>Tur Başlığı</label>
+                            <input type="text" id="tourTitle" required placeholder="Örn: Kapadokya Turu">
+                        </div>
+                        <div class="form-group">
+                            <label>Lokasyon</label>
+                            <input type="text" id="tourLocation" required placeholder="Örn: Nevşehir">
+                        </div>
+                        <div class="form-group">
+                            <label>Fiyat</label>
+                            <input type="text" id="tourPrice" required placeholder="Örn: ₺5,500">
+                        </div>
+                        <div class="form-group">
+                            <label>Süre</label>
+                            <input type="text" id="tourDuration" required placeholder="Örn: 3 Gece">
+                        </div>
+                        <div class="form-group">
+                            <label>Tur Tarihleri</label>
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <input type="date" id="datePicker">
+                                <button type="button" class="admin-btn" onclick="addDateToTour()"
+                                    style="width: auto;">Ekle</button>
+                            </div>
+                            <div id="dateList" style="display: flex; flex-wrap: wrap; gap: 5px;"></div>
+                            <input type="hidden" id="tourDatesJson"> <!-- Stores JSON array of dates -->
+                        </div>
+                        <div class="form-group">
+                            <label>Puan (0-5)</label>
+                            <input type="number" id="tourRating" step="0.1" min="0" max="5" value="5.0">
+                        </div>
+                        <div class="form-group">
+                            <label>Resim URL (Ana Görsel)</label>
+                            <input type="url" id="tourImage" required placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label>Video Embed URL (Opsiyonel)</label>
+                            <input type="url" id="tourVideo" placeholder="https://www.youtube.com/embed/...">
+                        </div>
+                        <div class="form-group">
+                            <label>Galeri Resimleri (Virgülle ayırın)</label>
+                            <textarea id="tourGallery" rows="2" placeholder="url1, url2, url3..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Rezervasyon Özellikleri (Virgülle ayırın)</label>
+                            <textarea id="tourFeatures" rows="3"
+                                placeholder="Ücretsiz İptal, Esnek Tarihler, Profesyonel Rehber..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Rezervasyon Alt Bilgi (Taksit vb.)</label>
+                            <input type="text" id="tourFooter" placeholder="Örn: Kredi kartına 6 taksit imkanı">
+                        </div>
+                        <div class="form-group">
+                            <label>Açıklama</label>
+                            <textarea id="tourDesc" rows="3" required placeholder="Kısa açıklama..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Detaylı Açıklama (Opsiyonel)</label>
+                            <textarea id="tourLongDesc" rows="5" placeholder="Uzun açıklama..."></textarea>
+                        </div>
+                        <button type="submit" class="admin-btn" id="submitBtn">Turu Kaydet</button>
+                        <button type="button" class="action-btn" id="cancelEditBtn"
+                            style="background:#e2e8f0; color:#333; display:none;" onclick="cancelEdit()">İptal</button>
+                    </form>
+                </div>
+
+                <!-- Existing Tours List -->
+                <div class="card" style="padding: 1.5rem;">
+                    <h3>Mevcut Turlar</h3>
+                    <div class="table-container">
+                        <table class="tour-table">
+                            <thead>
+                                <tr>
+                                    <th>Resim</th>
+                                    <th>Başlık</th>
+                                    <th>Fiyat</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tourTableBody">
+                                <!-- Tours will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
